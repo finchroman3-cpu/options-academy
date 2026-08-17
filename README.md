@@ -21,6 +21,16 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Password Protection
+
+The app is protected by a single shared password using Next.js middleware. Set the password with:
+
+```bash
+APP_PASSWORD=options2026
+```
+
+For local development this value is included in `.env.local`. In Vercel, add `APP_PASSWORD` to the project's environment variables. Authenticated sessions are stored in an httpOnly `options-academy-auth` cookie for 30 days.
+
 ## Routes
 
 - `/` dashboard and level progress

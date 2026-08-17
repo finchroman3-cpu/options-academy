@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, ChartCandlestick, ChevronUp, Home, Layers3, Library, LineChart, Sparkles } from "lucide-react";
+import { BookOpen, ChartCandlestick, ChevronUp, Home, Layers3, Library, LineChart, LogOut, Sparkles } from "lucide-react";
 
 const primaryNav = [
   { href: "/", label: "Home", icon: Home },
@@ -38,6 +38,12 @@ export function MobileNav() {
                 {item.label}
               </Link>
             ))}
+            <form action="/api/auth/logout" method="post">
+              <button type="submit" className="focus-ring flex w-full items-center gap-3 rounded-md border-0 bg-transparent px-3 py-3 text-left text-sm text-neutral-200 transition hover:bg-white/10 active:scale-95">
+                <LogOut size={18} className="text-blue-300" />
+                Logout
+              </button>
+            </form>
           </div>
         </details>
       </div>

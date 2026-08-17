@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { BookOpen, ChartCandlestick, Home, Layers3, Library, LineChart, Sparkles } from "lucide-react";
+import { BookOpen, ChartCandlestick, Home, Layers3, Library, LineChart, LogOut, Sparkles } from "lucide-react";
 import "./globals.css";
 import { MobileNav } from "@/components/MobileNav";
 import { ProgressTracker } from "@/components/ProgressTracker";
@@ -50,6 +50,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </Link>
               ))}
             </nav>
+            <form action="/api/auth/logout" method="post" className="absolute bottom-5 left-5 right-5">
+              <button type="submit" className="focus-ring flex w-full items-center gap-3 rounded-md border-0 bg-transparent px-3 py-2 text-left text-sm text-neutral-400 transition hover:bg-white/5 hover:text-white active:scale-95">
+                <LogOut size={18} />
+                Logout
+              </button>
+            </form>
           </aside>
           <ProgressTracker />
           <main className="mx-auto max-w-7xl animate-[fadeIn_220ms_ease-out] px-4 py-6 sm:px-6 lg:px-8">{children}</main>
