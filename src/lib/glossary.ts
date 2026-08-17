@@ -1,0 +1,102 @@
+export type Difficulty = "easy" | "medium" | "advanced";
+
+export type GlossaryTerm = {
+  slug: string;
+  name: string;
+  definition: string;
+  analogy: string;
+  level: number;
+  difficulty: Difficulty;
+};
+
+const base: GlossaryTerm[] = [
+  { slug: "option", name: "Option", definition: "A contract that gives a buyer a right, not an obligation, tied to an underlying asset.", analogy: "An apartment deposit that reserves a choice.", level: 1, difficulty: "easy" },
+  { slug: "underlying", name: "Underlying", definition: "The stock or ETF the option is based on.", analogy: "The apartment behind the reservation.", level: 1, difficulty: "easy" },
+  { slug: "contract", name: "Contract", definition: "One listed option usually controls 100 shares.", analogy: "One reservation form covering a defined unit.", level: 1, difficulty: "easy" },
+  { slug: "call", name: "Call", definition: "The right to buy shares at the strike price.", analogy: "A coupon to buy later at today's reserved price.", level: 1, difficulty: "easy" },
+  { slug: "put", name: "Put", definition: "The right to sell shares at the strike price.", analogy: "Insurance that lets you sell after damage.", level: 1, difficulty: "easy" },
+  { slug: "long", name: "Long", definition: "Owning a position and benefiting if it rises in value.", analogy: "Buying the ticket.", level: 1, difficulty: "easy" },
+  { slug: "short", name: "Short", definition: "Selling a position and taking on an obligation.", analogy: "Writing the insurance policy.", level: 1, difficulty: "medium" },
+  { slug: "premium", name: "Premium", definition: "The price paid or received for an option.", analogy: "The insurance bill.", level: 1, difficulty: "easy" },
+  { slug: "bid", name: "Bid", definition: "The highest price buyers are currently offering.", analogy: "What the market will pay you now.", level: 1, difficulty: "easy" },
+  { slug: "ask", name: "Ask", definition: "The lowest price sellers are currently asking.", analogy: "The sticker price.", level: 1, difficulty: "easy" },
+  { slug: "spread", name: "Spread", definition: "The gap between bid and ask.", analogy: "The toll booth cost of entering or exiting.", level: 1, difficulty: "medium" },
+  { slug: "expiration", name: "Expiration", definition: "The date the option stops trading and the right expires.", analogy: "The lease deadline.", level: 1, difficulty: "easy" },
+  { slug: "dte", name: "DTE", definition: "Days to expiration.", analogy: "Days left on the timer.", level: 1, difficulty: "easy" },
+  { slug: "strike", name: "Strike", definition: "The agreed buy or sell price in the option contract.", analogy: "A locked mortgage rate.", level: 2, difficulty: "easy" },
+  { slug: "atm", name: "ATM", definition: "At the money: strike is near the stock price.", analogy: "A door sitting right at the current hallway.", level: 2, difficulty: "easy" },
+  { slug: "itm", name: "ITM", definition: "In the money: the option has intrinsic value.", analogy: "A coupon already worth using.", level: 2, difficulty: "easy" },
+  { slug: "otm", name: "OTM", definition: "Out of the money: the option has no intrinsic value right now.", analogy: "A coupon that only helps after prices move.", level: 2, difficulty: "easy" },
+  { slug: "intrinsic-value", name: "Intrinsic Value", definition: "The value an option would have if exercised now.", analogy: "The money already inside the envelope.", level: 2, difficulty: "medium" },
+  { slug: "moneyness", name: "Moneyness", definition: "How stock price compares with strike price.", analogy: "Where the option stands on the map.", level: 2, difficulty: "medium" },
+  { slug: "extrinsic-value", name: "Extrinsic Value", definition: "Option value beyond intrinsic value, driven by time and uncertainty.", analogy: "Paying extra for optionality.", level: 2, difficulty: "medium" },
+  { slug: "time-value", name: "Time Value", definition: "The part of extrinsic value tied to remaining time.", analogy: "More calendar pages create more chances.", level: 2, difficulty: "medium" },
+  { slug: "payoff", name: "Payoff", definition: "Profit or loss at expiration across possible stock prices.", analogy: "A map of endings.", level: 3, difficulty: "easy" },
+  { slug: "breakeven", name: "Breakeven", definition: "The stock price where profit and loss equals zero.", analogy: "The finish line where costs are covered.", level: 3, difficulty: "easy" },
+  { slug: "max-profit", name: "Max Profit", definition: "The best possible gain for a strategy.", analogy: "The ceiling.", level: 3, difficulty: "medium" },
+  { slug: "max-loss", name: "Max Loss", definition: "The worst possible loss for a strategy.", analogy: "The floor.", level: 3, difficulty: "medium" },
+  { slug: "risk-curve", name: "Risk Curve", definition: "The shape of possible outcomes across prices.", analogy: "A terrain profile of danger and reward.", level: 3, difficulty: "medium" },
+  { slug: "theta", name: "Theta", definition: "Estimated option price change from one day passing.", analogy: "Rent charged by the calendar.", level: 4, difficulty: "medium" },
+  { slug: "decay", name: "Decay", definition: "Loss of option value as expiration approaches.", analogy: "Ice melting even when untouched.", level: 4, difficulty: "medium" },
+  { slug: "short-dated", name: "Short-Dated", definition: "An option with little time left before expiration.", analogy: "A ticket that expires soon.", level: 4, difficulty: "medium" },
+  { slug: "iv", name: "Implied Volatility", definition: "The market's expected future movement embedded in option prices.", analogy: "Storm insurance getting expensive before hurricane season.", level: 5, difficulty: "medium" },
+  { slug: "iv-crush", name: "IV Crush", definition: "A sharp drop in implied volatility after a major event.", analogy: "Insurance prices falling after the storm misses.", level: 5, difficulty: "advanced" },
+  { slug: "vega", name: "Vega", definition: "Estimated option price change for a one-point IV move.", analogy: "Sensitivity to market anxiety.", level: 5, difficulty: "advanced" },
+  { slug: "leaps", name: "LEAPS", definition: "Long-term options with roughly 365 or more days to expiration.", analogy: "A year-long lease instead of month-to-month.", level: 6, difficulty: "medium" },
+  { slug: "deep-itm", name: "Deep ITM", definition: "An option far in the money with high intrinsic value and high delta.", analogy: "A coupon so favorable it behaves closer to ownership.", level: 6, difficulty: "advanced" },
+  { slug: "delta", name: "Delta", definition: "Estimated option price change for a $1 stock move.", analogy: "How tightly the option follows the stock.", level: 6, difficulty: "medium" },
+  { slug: "capital-efficiency", name: "Capital Efficiency", definition: "Controlling exposure with less cash committed.", analogy: "Renting control instead of buying the whole building.", level: 6, difficulty: "advanced" },
+  { slug: "dividend", name: "Dividend", definition: "Cash paid by a company to shareholders, not usually paid to call holders.", analogy: "Owner income a renter does not receive.", level: 6, difficulty: "medium" },
+  { slug: "assignment", name: "Assignment", definition: "When the option buyer exercises and you must deliver shares or buy shares under the contract.", analogy: "The other side uses the reserved right.", level: 7, difficulty: "advanced" },
+  { slug: "exercise", name: "Exercise", definition: "Using the option's right to buy or sell shares.", analogy: "Redeeming the coupon.", level: 6, difficulty: "medium" },
+  { slug: "liquidity", name: "Liquidity", definition: "How easily a position can be traded near fair value.", analogy: "A busy checkout lane.", level: 6, difficulty: "medium" },
+  { slug: "open-interest", name: "Open Interest", definition: "Number of outstanding option contracts.", analogy: "How many reservations are still active.", level: 6, difficulty: "medium" },
+  { slug: "volume", name: "Volume", definition: "Number of shares or contracts traded. Confirms moves.", analogy: "Today's foot traffic.", level: 6, difficulty: "easy" },
+  { slug: "gamma", name: "Gamma", definition: "How much delta changes when the stock moves $1.", analogy: "The steering sensitivity.", level: 6, difficulty: "advanced" },
+  { slug: "rho", name: "Rho", definition: "Sensitivity to interest-rate changes.", analogy: "How financing winds push the option.", level: 6, difficulty: "advanced" },
+  { slug: "risk-free-rate", name: "Risk-Free Rate", definition: "Baseline interest rate used in pricing models.", analogy: "The market's clock speed for money.", level: 6, difficulty: "advanced" },
+  { slug: "covered-call", name: "Covered Call", definition: "Selling a call against 100 shares you own.", analogy: "Like renting out your apartment.", level: 7, difficulty: "medium" },
+  { slug: "call-away", name: "Call Away", definition: "When your shares get called away because the call was assigned.", analogy: "The renter uses the purchase clause and you hand over the keys.", level: 7, difficulty: "medium" },
+  { slug: "cash-secured-put", name: "Cash-Secured Put", definition: "Selling a put with cash ready to buy.", analogy: "Like a deposit to hold a price.", level: 8, difficulty: "medium" },
+  { slug: "put-to-me", name: "Put To Me", definition: "Being assigned on a short put, requiring you to buy shares at the strike.", analogy: "The seller accepts your standing purchase offer.", level: 8, difficulty: "medium" },
+  { slug: "effective-cost", name: "Effective Cost", definition: "Strike price minus premium received. Your real purchase price.", analogy: "The sticker price after subtracting your rebate.", level: 8, difficulty: "easy" },
+  { slug: "the-wheel", name: "The Wheel", definition: "Cycle of CSP to assignment to covered call to called away, then repeat.", analogy: "A route that turns cash into shares and back into cash.", level: 9, difficulty: "medium" },
+  { slug: "cycle", name: "Cycle", definition: "The repeating pattern of the wheel strategy.", analogy: "One full lap around the track.", level: 9, difficulty: "easy" },
+  { slug: "income-strategy", name: "Income Strategy", definition: "Strategy focused on collecting premium, not speculation.", analogy: "Rent collection instead of flipping the building.", level: 9, difficulty: "easy" },
+  { slug: "rinse-repeat", name: "Rinse Repeat", definition: "Restarting the same Wheel steps after shares are called away or cash is free.", analogy: "Running the same route again after finishing a lap.", level: 9, difficulty: "easy" },
+  { slug: "vertical-spread", name: "Vertical Spread", definition: "Buying and selling options of the same type and expiration at different strikes.", analogy: "Building guardrails around a bet.", level: 6, difficulty: "advanced" },
+  { slug: "iron-condor", name: "Iron Condor", definition: "A four-leg range strategy that benefits if price stays between short strikes.", analogy: "Selling insurance outside a quiet lane.", level: 6, difficulty: "advanced" },
+  { slug: "straddle", name: "Straddle", definition: "Buying or selling a call and put at the same strike.", analogy: "Betting on movement without picking direction.", level: 6, difficulty: "advanced" },
+  { slug: "support", name: "Support", definition: "Price level where buying tends to appear. Like a floor.", analogy: "The floor where price tends to bounce.", level: 10, difficulty: "easy" },
+  { slug: "resistance", name: "Resistance", definition: "Price level where selling tends to appear. Like a ceiling.", analogy: "The ceiling that pushes price back.", level: 10, difficulty: "easy" },
+  { slug: "breakout", name: "Breakout", definition: "Price pushes through support or resistance with conviction.", analogy: "Breaking through a door instead of bouncing off it.", level: 10, difficulty: "medium" },
+  { slug: "pullback", name: "Pullback", definition: "Price retreats after a move, often to support or a MA.", analogy: "Taking a step back before continuing.", level: 10, difficulty: "easy" },
+  { slug: "moving-average", name: "Moving Average", definition: "Average price over N days. Smooths out noise to show trend.", analogy: "A smoother road line over bumpy prices.", level: 10, difficulty: "easy" },
+  { slug: "golden-cross", name: "Golden Cross", definition: "50-day MA crosses above 200-day MA. Bullish signal.", analogy: "The faster lane moving above the slower lane.", level: 10, difficulty: "medium" },
+  { slug: "death-cross", name: "Death Cross", definition: "50-day MA crosses below 200-day MA. Bearish signal.", analogy: "The faster lane dropping below the slower lane.", level: 10, difficulty: "medium" },
+  { slug: "bullish", name: "Bullish", definition: "Expecting prices to rise.", analogy: "Positioned for an uphill road.", level: 10, difficulty: "easy" },
+  { slug: "bearish", name: "Bearish", definition: "Expecting prices to fall.", analogy: "Positioned for a downhill road.", level: 10, difficulty: "easy" },
+  { slug: "higher-high", name: "Higher High", definition: "Each peak higher than the last. Sign of uptrend.", analogy: "A staircase climbing one landing at a time.", level: 10, difficulty: "easy" },
+  { slug: "lower-low", name: "Lower Low", definition: "Each trough lower than the last. Sign of downtrend.", analogy: "A staircase descending one landing at a time.", level: 10, difficulty: "easy" },
+  { slug: "trend", name: "Trend", definition: "General direction of price movement.", analogy: "The road's main direction.", level: 10, difficulty: "easy" },
+  { slug: "sideways", name: "Sideways", definition: "Price moving in a range, no clear direction.", analogy: "Pacing back and forth in a hallway.", level: 10, difficulty: "easy" },
+  { slug: "range", name: "Range", definition: "Price bouncing between support and resistance.", analogy: "A hallway between the floor and ceiling zones.", level: 10, difficulty: "easy" },
+  { slug: "rsi", name: "RSI", definition: "Relative Strength Index. 0-100 scale. >70 overbought, <30 oversold.", analogy: "A momentum speedometer.", level: 10, difficulty: "medium" },
+  { slug: "overbought", name: "Overbought", definition: "RSI > 70. Price may be too high, due for pullback.", analogy: "A runner sprinting too hard.", level: 10, difficulty: "medium" },
+  { slug: "oversold", name: "Oversold", definition: "RSI < 30. Price may be too low, due for bounce.", analogy: "A spring compressed too far.", level: 10, difficulty: "medium" },
+  { slug: "momentum", name: "Momentum", definition: "Speed and strength of price movement.", analogy: "How much force is behind the move.", level: 10, difficulty: "easy" },
+  { slug: "fakeout", name: "Fakeout", definition: "Breakout that reverses. Low volume = higher risk.", analogy: "A false start that quickly turns around.", level: 10, difficulty: "medium" },
+  { slug: "vix", name: "VIX", definition: "Volatility Index. Market's fear gauge. High = panic, low = calm.", analogy: "The market's fear thermometer.", level: 10, difficulty: "medium" },
+  { slug: "fear-gauge", name: "Fear Gauge", definition: "Nickname for VIX. Measures expected volatility.", analogy: "A dashboard warning light for market anxiety.", level: 10, difficulty: "easy" },
+  { slug: "risk-on", name: "Risk On", definition: "Market sentiment: investors buying, VIX low.", analogy: "Investors pressing the accelerator.", level: 10, difficulty: "medium" },
+  { slug: "risk-off", name: "Risk Off", definition: "Market sentiment: investors selling, VIX high.", analogy: "Investors moving toward the brakes.", level: 10, difficulty: "medium" },
+  { slug: "confluence", name: "Confluence", definition: "Multiple signals agreeing. Higher probability setup.", analogy: "Several roads pointing to the same destination.", level: 10, difficulty: "medium" },
+  { slug: "setup", name: "Setup", definition: "A specific pattern of conditions that suggests a trade.", analogy: "The checklist before taking action.", level: 10, difficulty: "easy" },
+  { slug: "confirmation", name: "Confirmation", definition: "Evidence that supports your thesis before acting.", analogy: "A second source agreeing with the first.", level: 10, difficulty: "medium" },
+];
+
+export const glossaryTerms = base;
+
+export function termByName(name: string) {
+  return glossaryTerms.find((term) => term.name.toLowerCase() === name.toLowerCase() || term.slug === name.toLowerCase());
+}
